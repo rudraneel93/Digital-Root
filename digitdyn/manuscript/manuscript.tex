@@ -2475,15 +2475,9 @@ and $9$ once, both totalling $135$.
 \item Explain the rare cycles with two ascending runs.
 \end{enumerate}
 
-\section*{Use of AI tools}
-The research, computations and writing were carried out with substantial
-assistance from Claude (Anthropic), an AI system. This covered developing and
-checking proofs, writing and running the code, extending the computations, and
-drafting and revising the text. The author directed the work, checked the
-results and takes full responsibility for the content. All computations can be
-reproduced from the archived code.
+\section*{Statements and Declarations}
 
-\section*{Data and code}
+\subsection*{Data Availability Statement}
 All computations are reproducible with the accompanying Python package
 (\texttt{digitdyn}), available at
 \url{https://github.com/rudraneel93/Digital-Root} (directory
@@ -2507,9 +2501,29 @@ laptop with 8\,GB of memory, using Python~3.11.9, NumPy~1.26.4 and
 Matplotlib~3.10.6. The certificate for $2^{3024}$ takes under a minute, and the one for
 $10^{2224}$ about two minutes on $8$ cores; the slowest step of the full reproduction is the
 oscillation table (Table~\ref{tab:osc}), which evaluates the main term up to
-$D\approx6\cdot10^7$. Throughout the paper we distinguish \emph{theorems}
-(proved), \emph{computational statements} (exact computations over a stated
-finite range) and \emph{conjectures}.
+$D\approx6\cdot10^7$. The preprint of this article is archived on Zenodo at
+\href{https://doi.org/10.5281/zenodo.23938983}{doi:10.5281/zenodo.23938983}.
+No other data were generated or analysed. Throughout the paper we distinguish
+\emph{theorems} (proved), \emph{computational statements} (exact computations
+over a stated finite range) and \emph{conjectures}.
+
+\subsection*{Funding}
+This research received no specific grant from any funding agency in the
+public, commercial or not-for-profit sectors.
+
+\subsection*{Conflict of Interest}
+The author declares that there are no conflicts of interest regarding the
+publication of this article.
+
+\subsection*{AI Disclosure}
+During the preparation of this work the author used Claude (Anthropic), a
+generative AI system, with substantial involvement throughout the research:
+developing and checking proofs, writing and running the code, extending the
+computations, and drafting and revising the text. The author directed the
+work, reviewed and verified the results, and takes full responsibility for the
+content of the publication. AI was not listed as an author. Every
+computational result can be reproduced from the archived code, including the
+standalone certificate checker described in Section~\ref{sec:convergence}.
 
 \begin{thebibliography}{99}
 \bibitem{DiaconisFreedman} P.~Diaconis and D.~Freedman, Finite exchangeable
