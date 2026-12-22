@@ -1,0 +1,8 @@
+RANGE b=10 sigma[0,2499] x0[0,20026): max=2011888 at sigma=1952 x0=37
+RANGE b=10 sigma[2500,4999] x0[0,20026): max=2013994 at sigma=3968 x0=17
+RANGE b=10 sigma[5000,7499] x0[0,20026): max=2025982 at sigma=5966 x0=15
+RANGE b=10 sigma[7500,9999] x0[0,20026): max=10119882 at sigma=9960 x0=19
+RANGE b=10 sigma[10000,12499] x0[0,20026): max=2061946 at sigma=11960 x0=19
+RANGE b=10 sigma[12500,14999] x0[0,20026): max=2073934 at sigma=13958 x0=3939
+RANGE b=10 sigma[15000,17499] x0[0,20026): max=2085922 at sigma=15956 x0=7953
+RANGE b=10 sigma[17500,19953] x0[0,20026): max=40119880 at sigma=19949 x0=29

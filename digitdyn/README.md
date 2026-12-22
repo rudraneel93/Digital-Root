@@ -36,13 +36,15 @@ python3 -m digitdyn.reproduce            # every table and figure, about 10-15 m
 | `basedensity.py` | Exact 2-cycle densities in bases 2, 4, 6 (multi-base resonance figure) |
 | `figures.py` | All data figures (PDF) |
 | `certify_b.py` | Block certificate (computer-assisted proof of eventual periodicity below b^D): e.g. `python3 -m digitdyn.certify_b 10 30 7` proves it for all n < 10^30 (about 3.5 min) |
-| `climbcert.py` | Climb certificate (memoised half-line orbits, no block arrays): `python3 -m digitdyn.climbcert 10 3000 8` checks σ ≤ 3000, i.e. the earlier, smaller run proving all n < 10^341 (~20 s); the paper's result for all n < 10^2224 uses `climbcert_par.py` below; `... 2 3000 24` proves all n < 2^3024 (~30 s). Outputs in `data/climbcert_b*.txt` |
+| `climbcert.py` | Climb certificate (memoised half-line orbits, no block arrays): `python3 -m digitdyn.climbcert 10 3000 8` checks σ ≤ 3000, i.e. the earlier, smaller run proving all n < 10^341 (~20 s); the paper's result for all n < 10^2225 uses `climbcert_par.py` below; `... 2 3000 24` proves all n < 2^3024 (~30 s). Outputs in `data/climbcert_b*.txt` |
 | `verify_certificates.py` | Standalone checker for the two proof computations (no package imports) |
-| `climbcert_par.py` | Parallel climb certificate with the max climb per σ: `python3 -m digitdyn.climbcert_par 10 19944 8 8` proves all n < 10^2224 (~2 min on 8 cores); profile in `data/climb_profile_b10_S19944_L8.json` (Fig. `climb`) |
+| `climbcert_par.py` | Parallel climb certificate with the max climb per σ: `python3 -m digitdyn.climbcert_par 10 19953 8 8` proves all n < 10^2225 (~2 min on 8 cores); profile in `data/climb_profile_b10_S19953_L8.json` (Fig. `climb`) |
 | `osc_sampling.py` | Sampled peak/trough ratios with standard errors (Remark `rem:slow`) |
 | `variance.py` | Exact carry-count variance V(t) = (11/9) sum q_i(1-q_i) (Lemma `lem:exactvar`), sharp local limit check, and window averages behind the oscillation law (Theorem `thm:osclaw`) |
 | `basins.py` | Basin census: share of distinct cycles vs share of starting values by cycle length (`data/basins.json`) |
 | `periodic_sample.py` | Sampled proportion of periodic points among random D-digit numbers |
+| `theta.py` | Thresholds θ_L of the table after Lemma `lem:scale`: least σ with L_min(σ) > L (`python3 -m digitdyn.theta`, ~5 s); output `data/theta_table.txt` |
+| `review_checks/` | Independent checks made in response to the 2026 review, including a C climb checker; see its README |
 | `scale.py` | Bad sets of the low maps at a fixed scale (scale-reduction lemma, Lemma `lem:scale`) |
 | `certify.py` | Earlier, coarser certificate attempt (superseded by `certify_b.py`) |
 | `tests/test_digitdyn.py` | Tests of every computable claim against brute force |
@@ -69,14 +71,14 @@ two finite computations; everything else is a cross-check.
 
 | Proof computation | Input `(b, σ_max, L)` | Output (highest point) | Proves |
 | --- | --- | --- | --- |
-| base 10 | `(10, 19944, 8)` | 20,020,006 < 10^8 | all n < 10^2224 eventually periodic |
+| base 10 | `(10, 19953, 8)` | 40,119,880 < 10^8 | all n < 10^2225 eventually periodic |
 | base 2 | `(2, 3000, 24)` | 2,107,392 < 2^24 | all n < 2^3024 eventually periodic |
 
 To check it independently:
 
 1. **Standalone checker** (93 lines, shares no code with the package):
    ```bash
-   python3 digitdyn/verify_certificates.py 10 19944 8 --compare digitdyn/data/climb_profile_b10_S19944_L8.json
+   python3 digitdyn/verify_certificates.py 10 19953 8 --compare digitdyn/data/climb_profile_b10_S19953_L8.json
    python3 digitdyn/verify_certificates.py 2 3000 24
    python3 digitdyn/verify_certificates.py 2 8 8     # must report NOT VERIFIED
    ```

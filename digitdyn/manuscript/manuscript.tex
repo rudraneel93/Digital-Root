@@ -67,7 +67,7 @@ error bound. We prove that an orbit is eventually periodic if and only if its
 digit sums are bounded, and that every run of the orbit along which the
 digit sum stays constant moves it by at most $O(k^2)$, where $9k$ is that digit
 sum. Using this and prefix lifting we give a computer-assisted proof that
-every orbit starting below $10^{2224}$ is eventually periodic (and, for the
+every orbit starting below $10^{2225}$ is eventually periodic (and, for the
 binary analogue, every orbit starting below $2^{3024}$). Whether \emph{every}
 orbit is eventually periodic remains open. It would follow from a uniform
 quantitative strengthening, a conjectured quadratic bound on climbs of
@@ -76,8 +76,7 @@ auxiliary maps, for which we give numerical evidence.
 Finally we treat every base $b$. In odd bases every orbit reaches $0$. In
 every even base, including base $2$ where the carry mechanism takes a
 different form, the structural results carry over and the $2$-cycles again
-have density of exact order $(\log D)^{-1/2}$, with resonances at the base-$b$
-repunits $b^j-1$.
+have density of exact order $(\log D)^{-1/2}$, with resonances at the numbers $b^j-1$, whose base-$b$ digits all equal $b-1$.
 
 \medskip
 \noindent\textbf{MSC 2020:} 11A63 (primary); 60J10, 60F05, 11K65.\\
@@ -252,7 +251,7 @@ value at its centre with probability of order $(\log D)^{-1/2}$.
 \item A convergence criterion: an orbit is eventually periodic if and only if
   its digit sums are bounded (Theorem~\ref{thm:conv}); and every
   constant-level run moves an orbit by $O(k^2)$ (Theorem~\ref{thm:shortruns});
-  and a computer-assisted proof that every orbit starting below $10^{2224}$
+  and a computer-assisted proof that every orbit starting below $10^{2225}$
   (below $2^{3024}$ in base $2$) is eventually periodic
   (Theorems~\ref{thm:cert} and~\ref{thm:certres}).
   Global eventual periodicity (Conjecture~\ref{conj:conv}) remains open.
@@ -287,7 +286,7 @@ each other.
 \node[main] (osc)   at (3.1,-4.6)  {oscillation law\\ Thm~\ref{thm:osclaw}, Cor.~\ref{cor:osc}};
 \node[box]  (base)  at (9.6,-1.5){all even bases\\ Thm~\ref{thm:evenb}};
 \node[box]  (lev)   at (9.6,0)   {level equation,\\ prefix lifting\\ Thms~\ref{thm:level}, \ref{thm:lift}};
-\node[main] (cert)  at (9.6,-3)  {certificates\\ below $10^{2224}$\\ Thms~\ref{thm:cert}, \ref{thm:certres}};
+\node[main] (cert)  at (9.6,-3)  {certificates\\ below $10^{2225}$\\ Thms~\ref{thm:cert}, \ref{thm:certres}};
 \draw[arr] (carry) -- (two); \draw[arr] (two) -- (bal); \draw[arr] (bal) -- (sharp);
 \draw[arr] (sw) -- (sharp); \draw[arr] (carry) -- (res); \draw[arr] (sw) -- (res);
 \draw[arr] (res) -- (osc); \draw[arr] (var) -- (osc); \draw[arr] (llt) -- (osc);
@@ -501,8 +500,10 @@ $y=x-S+9$ is odd, so $f(y)=y+s(y)=x+9$.
 \end{proof}
 
 When the hypotheses hold along a whole stretch of an orbit, the stretch is
-retraced, shifted by $9$, in the opposite direction. They hold on
-\emph{regular} stretches: by Lemma~\ref{lem:carry},
+retraced, shifted by $9$, in the opposite direction. Both hypotheses must hold at every step: $s(x)$ is even, and
+$s(f(x)+9)=s(x)$. A regular step alone is not enough. For $x=279$, $f(x)=297$ and
+$s(279)=s(297)=18$, but $297+9=306$ involves two carries, so $s(306)=9$ and
+$f(f(279)+9)=297\ne288=279+9$. By Lemma~\ref{lem:carry},
 $s(f(x)+9)=s(f(x))+9-9\C(f(x),9)$, which equals $s(f(x))$ exactly when adding
 $9$ to $f(x)$ produces one carry, while $s(f(x))=s(x)$ on a level-preserving
 step (Theorem~\ref{thm:level}). The identity was also checked directly for all
@@ -541,8 +542,8 @@ $f^2(n)=n+s(n)-s(f(n))$.
 \begin{theorem}[Characterisation of $2$-cycles]\label{thm:2cycle}
 Every $2$-cycle $\{a,b\}$, $a\ne b$, contains exactly one odd number, and an
 odd $a$ lies on a $2$-cycle if and only if $s(a)$ is odd and
-$s(s(a))=9\,\C(a,s(a))$. Then $9\mid a$; and if $a<10^{11}-1$ the condition
-reads: $s(a)$ is odd and $a+s(a)$ has exactly one carry.
+$s(s(a))=9\,\C(a,s(a))$. Then $9\mid a$. In particular, an odd multiple $a$ of $9$ with $a<10^{11}-1$
+lies on a $2$-cycle if and only if $s(a)$ is odd and $a+s(a)$ has exactly one carry.
 \end{theorem}
 
 \begin{proof}
@@ -615,8 +616,8 @@ Theorem~\ref{thm:lift} counts only cycles confined to one prefix block. The
 remaining cycles cross a block boundary, and they are few.
 
 \begin{corollary}[Counting all cycles, with error bound]\label{cor:lifterr}
-Let $Z(D)$ be the number of cycles of $f$ all of whose terms are below $10^D$
-(including the fixed point $0$), and let $Z_L(D)=\sum_\sigma
+Let $D\ge L\ge1$ be integers, let $Z(D)$ be the number of cycles of $f$ all of whose
+terms are below $10^D$ (including the fixed point $0$), and let $Z_L(D)=\sum_\sigma
 c_L(\sigma)N(D-L,\sigma)$. If $9D<10^L$, then
 \[
   Z_L(D)\;\le\;Z(D)\;\le\;Z_L(D)+18D\cdot10^{D-L}.
@@ -638,18 +639,20 @@ low part, and distinct cycles are disjoint.
 functional graph on $10^L$ vertices per $\sigma$, with cycles found by pointer
 doubling), then evaluate the polynomial coefficients. This costs
 $O(10^L\cdot L\cdot\sigma_{\max}+D\,\sigma_{\max})$ with $\sigma_{\max}\le9D$,
-instead of the $10^D$ orbits of brute force, and by
-Corollary~\ref{cor:lifterr} it determines $Z(D)/10^D$ to within $18D/10^L$.
-Choosing $L$ a little larger than $\log_{10}D$ therefore makes the relative
-error as small as desired. For example, for $D=200$ the guaranteed error in
+instead of the $10^D$ orbits of brute force, and by Corollary~\ref{cor:lifterr} (which needs $9D<10^L$) it determines $Z(D)/10^D$ to within
+$18D/10^L$. Choosing $L$ a little larger than $\log_{10}D$ therefore makes the absolute
+error in the normalised cycle count $Z(D)/10^D$ as small as desired. For example, for $D=200$ the guaranteed error in
 $Z(D)/10^D$ is $0.36$ with $L=4$, $0.036$ with $L=5$ and $0.0036$ with $L=6$.
 The profile costs about $10^L\cdot L$ operations for each of the
 $\sigma_{\max}\approx1{,}800$ values of $\sigma$, i.e.\ about $10^9$ operations
 for $L=5$; in our implementation the $L=5$ profile (for all
 $\sigma\le2{,}500$) took under a minute on a laptop, and each extra digit of
 $L$ multiplies the cost by about $10$. In practice the agreement is much better than this
-bound: with $L=3$ the formula reproduces the brute-force counts $2026$ ($D=5$)
-and $21566$ ($D=6$) exactly, and with $L=5$, restricted to $2$-cycles, it
+bound. With $L=3$ the prefix sum gives $Z_3(5)=2026$ and $Z_3(6)=21566$; these count
+only the cycles confined to a single block of length $10^3$. Exhaustive enumeration
+gives the full counts $Z(5)=2036$ and $Z(6)=21662$, so $10$ and $96$ cycles cross a
+block boundary, far fewer than the bounds $9\cdot10^3$ and $1.08\cdot10^5$ of
+Corollary~\ref{cor:lifterr}. Both counts include the fixed point $0$. With $L=5$, restricted to $2$-cycles, it
 reproduces the exact $T(D)/10^D$ to six decimal places for every
 $6\le D\le200$ in Table~\ref{tab:density} (where the bound
 $18D/10^L$ alone would only guarantee about two decimal places).
@@ -713,9 +716,10 @@ the \emph{resonance approximation}
   \frac{T(D)}{10^D}\;\approx\;\frac12\sum_{t\equiv 9\ (18)} P_D(t)\,\rho(t),
 \]
 where $P_D(t)$ is the probability that a random $D$-digit string has digit sum
-$t$. Table~\ref{tab:density} compares it with the exact values: the error is
-below $10^{-4}$ for $12\le D\le200$ and below $2\cdot10^{-6}$ for
-$100\le D\le200$.
+$t$. Table~\ref{tab:density} compares it with the exact values. Computed for every integer $D$ with $12\le D\le200$, the absolute error is
+below $1.6\cdot10^{-4}$ throughout (largest $1.557\cdot10^{-4}$, at $D=22$), below
+$10^{-4}$ for $24\le D\le200$, and below $3.2\cdot10^{-6}$ for $100\le D\le200$
+(largest $3.129\cdot10^{-6}$, at $D=105$).
 
 \begin{table}[t]
 \centering
@@ -762,9 +766,12 @@ $\tfrac12\sum_tP_D(t)\rho(t)$, since its error $O((\log D)^2/\sqrt D)$ is much
 smaller than the main term, which is of order $(\log D)^{-1/2}$. We evaluated
 the main term with a Gaussian approximation to $P_D$ (which agrees with the
 exact convolution to six decimal places at $D=200,1000,5000$) up to
-$D\approx6\cdot10^7$. Table~\ref{tab:osc} shows that over six orders of
-magnitude of $D$ the ratio between consecutive local maxima and minima stays
-between $1.375$ and $1.413$, still well below its limit $1.577$; Remark~\ref{rem:slow}
+$D\approx6\cdot10^7$. For the pairs of extrema in Table~\ref{tab:osc}, located by a grid search
+near the primary resonances, the peak-to-trough ratio stays between $1.375$ and
+$1.413$ over six orders of magnitude of $D$, still well below its limit $1.577$.
+This range refers only to the tabulated pairs: between the primary resonances the
+sequence also has secondary local extrema with smaller ratios, for example
+$1.202$ between the local maximum at $D=884$ and the local minimum at $D=996$; Remark~\ref{rem:slow}
 explains why.
 
 \begin{table}[h]
@@ -785,7 +792,8 @@ $j$ & peak at $D$ & normalised peak & trough at $D$ & normalised trough & ratio\
 the normalisation of Corollary~\ref{cor:osc}, whose limits are
 $K_0\sqrt6\approx0.0347$ and $K_0\sqrt{726/301}\approx0.0220$
 (computational; the extrema were located by a search over a grid of $D$ near
-$(10^j-1)/4.5$ and $2.5\cdot10^j/4.5$).}\label{tab:osc}
+$(10^j-1)/4.5$ and $2.5\cdot10^j/4.5$, and the ratio range applies to these selected
+pairs, not to all consecutive local extrema of the sequence).}\label{tab:osc}
 \end{table}
 
 The mechanism is the one behind Proposition~\ref{prop:resonance}. The digit
@@ -998,7 +1006,8 @@ $O((\log D)^2/\sqrt D)$.
 \end{proof}
 
 Numerically the error in Theorem~\ref{thm:resrig} is far smaller than this
-bound: at most $2\cdot10^{-6}$ for $100\le D\le200$ (Table~\ref{tab:density}).
+bound: below $3.2\cdot10^{-6}$ for every integer $D$ with $100\le D\le200$
+(Section~\ref{sec:resonance}).
 
 \section{Carry balance and the exact order of the $2$-cycle density}\label{sec:balance}
 
@@ -1241,7 +1250,8 @@ conditioned on $a_0$ odd) differ in total variation by at most
 $10k\log D/\sqrt D$, and $0\le X\le k$, so the mean changes by at most
 $10k^2\log D/\sqrt D=o(1)$. Hence $|\mathbb EX-m|\le1$ for large $D$. By
 Lemma~\ref{lem:var}, which allows column $0$ to have an arbitrary law (here:
-uniform on the odd digits) and requires $\Pr(a_i=d)\ge\delta$ only for
+the law $p$ conditioned on an odd digit, which gives $1,3,5,7,9$ probabilities
+proportional to $p_1,p_3,p_5,p_7,p_9$) and requires $\Pr(a_i=d)\ge\delta$ only for
 $1\le i\le k-1$, we have $\operatorname{Var}X\le K_3k$ with
 $K_3=1+2/(9\delta)$. Put $R=\max(1,4\sqrt{K_3})$. Chebyshev's
 inequality gives, for $k\ge4$,
@@ -1524,7 +1534,7 @@ resonance approximation & $T(D)/10^D=\frac12\sum_tP_D(t)\rho(t)+\text{error}$ (T
 bad digit sums & (G1) fails, or (G2) fails, or (G3) fails & $e^{-c\log^2D}+O(1/\log D)+O((\log D)^{-3/4})$\\
 variance of good $t$ & $V(t)=\frac{11}9(\frac h6+B_D)(1+o(1))$ & relative $O(\varepsilon_D+\log\log D/\log D)$\\
 local limit & $\rho(t)=(1+o(1))(2\pi V(t))^{-1/2}$ (Theorem~\ref{thm:sharpllt}) & relative $o(1)$, uniform in good $t$\\
-mass of good $t$ & $\frac12P_D(\text{good})=\frac1{36}+o(1)$ (Lemma~\ref{lem:lowdigits}) & $O(1/\log D)$\\
+mass of good $t$ & $\frac12P_D(\text{good})=\frac1{36}+o(1)$ (Lemma~\ref{lem:lowdigits}) & $O((\log D)^{-3/4})$, from (G3)\\
 \bottomrule
 \end{tabular}
 \caption{Error budget for Theorem~\ref{thm:osclaw}, with
@@ -1550,8 +1560,12 @@ $9K_2\,10^h/\sqrt D\le9K_2/\log D$ of uniform (Lemma~\ref{lem:lowdigits}).
 Under the uniform law, $t\equiv0\pmod9$ and $t$ odd have probability
 $\frac1{18}$ jointly, and independently of them the digits $t_1,\dots,t_{h-1}$
 are uniform and independent. Then (G2) fails with probability $e^{-ch}$, as
-in Theorem~\ref{thm:zero}. For (G3), each $x_i$ is uniform on the grid
+in Theorem~\ref{thm:zero}. For (G3), under the uniform law each $x_i$ is uniform on the grid
 $10^{-i}\mathbb Z\cap[0,1)$, so $\mathbb E\varphi(x_i)=\frac16-\frac1{6}10^{-2i}$.
+Conditioned on $t\equiv9\pmod{18}$, and in particular on $t$ odd, $x_i$ is uniform
+on the grid points $k\cdot10^{-i}$ with $k$ odd, and
+$\mathbb E\varphi(x_i)=\frac16+\frac13 10^{-2i}$. In either case
+$\sum_{i\le h}\mathbb E\varphi(x_i)=h/6+O(1)$.
 Also $\varphi(x_j)$ differs by at most $10^{-(j-i)}$ from a function of
 $t_{i},\dots,t_{j-1}$, which is independent of $x_i$; so
 $|\operatorname{Cov}(\varphi(x_i),\varphi(x_j))|\le2\cdot10^{-(j-i)}$ and the
@@ -1623,8 +1637,16 @@ we have $10^j-4.5<4.5D\le10^j$. So $\varphi(\{4.5D/10^i\})\le4.5\cdot10^{-i}$ fo
 $i\le j$ and $\le10^{j-i}$ for $i>j$, giving $B_D=O(1)$ and $\beta_D\to0$. For
 $D=\lfloor\frac29y_j\rfloor$, $\{4.5D/10^i\}$ lies within $6\cdot10^{-i}$ of
 $5/11$ or $6/11$ for $h<i\le j$. So $B_D\ge\frac{30}{121}(j-h)-O(1)$ and
-$\beta_D\to\frac{30}{121}$. Finally, $|B_{D+1}-B_D|\le\sum_{i>h}4.5\cdot10^{-i}
-\to0$ because $\varphi$ is $1$-Lipschitz on the circle. Hence
+$\beta_D\to\frac{30}{121}$. Finally, $h=h_D$ depends on $D$. For large $D$, $h_D$ is non-decreasing and
+$h_{D+1}-h_D\in\{0,1\}$. The terms with $i>\max(h_D,h_{D+1})$ occur in both
+$B_D$ and $B_{D+1}$, and since $\varphi$ is $1$-Lipschitz on the circle they differ
+by at most $\sum_i4.5\cdot10^{-i}\le1$ in total. When $h_{D+1}=h_D+1$ the single
+term $i=h_D+1$ is lost, and it is at most $\frac14$. Hence
+\[
+  |B_{D+1}-B_D|\le\tfrac14|h_{D+1}-h_D|+1=O(1).
+\]
+Together with $B_D=O(\log D)$ this gives $\beta_{D+1}-\beta_D=O(1/\log D)$, and
+since $\beta\mapsto K_0(\frac16+\beta)^{-1/2}$ is Lipschitz on $[0,\infty)$,
 $\Phi(D+1)-\Phi(D)\to0$, and a sequence with vanishing increments that
 oscillates between two values has every intermediate value as a limit point.
 
@@ -1750,7 +1772,7 @@ throughout:
   $f_b(f_b(x)+b-1)=x+b-1$;
 \item an odd $a$ lies on a $2$-cycle if and only if $s_b(a)$ is odd and
   $s_b(s_b(a))=(b-1)\,\C_b(a,s_b(a))$;
-\item for $a$ uniform on $\{0,\dots,b^K-1\}$,
+\item for $0\le t<b^K$ and $a$ uniform on $\{0,\dots,b^K-1\}$,
   $\mathbb E\,\C_{b,K}(a,t)=\bigl(s_b(t)-t\,b^{-K}\bigr)/(b-1)$, and for $a$
   uniform on the odd numbers there and odd $t<b^K$,
   $\mathbb E\,\C_{b,K}(a,t)=\bigl(s_b(t)+1-(t+1)b^{-K}\bigr)/(b-1)$;
@@ -1954,7 +1976,7 @@ $2$, and troughs at $D=24,48,96$. Theorems~\ref{thm:oddbase}
 and~\ref{thm:evenb} together give a complete picture at the level of
 $2$-cycles: in odd bases the dynamics is trivial, and in every even base the
 $2$-cycles have density of exact order $(\log D)^{-1/2}$, with resonances
-located at the base-$b$ repunits $b^j-1$.
+located at the numbers $b^j-1$, whose base-$b$ digits all equal $b-1$.
 
 \section{Convergence}\label{sec:convergence}
 
@@ -2136,7 +2158,7 @@ times with pointer doubling, in exact integer arithmetic.
 
 \begin{theorem}[Eventual periodicity below explicit bounds]\label{thm:certres}
 Every orbit of the binary map $f_2$ starting below $2^{3024}$, and every orbit
-of the decimal map $f$ starting below $10^{2224}$, is eventually periodic. For
+of the decimal map $f$ starting below $10^{2225}$, is eventually periodic. For
 these starting values, $\max(\text{orbit})-n<2\cdot2^{24}$ and
 $\max(\text{orbit})-n<2\cdot10^{8}$, respectively.
 \end{theorem}
@@ -2162,7 +2184,7 @@ $10$ & $10^{20}$ & $10^{6}$ & $126$ & $181$ & $14$\,s\\
 $10$ & $10^{30}$ & $10^{7}$ & $207$ & $271$ & $3.5$\,min\\
 \midrule
 $2$ & $2^{3024}$ & $2^{24}$ & $3000$ & $3025$ & $30$\,s$^*$\\
-$10$ & $10^{2224}$ & $10^{8}$ & $19944$ & $20017$ & $2$\,min$^{*\dagger}$\\
+$10$ & $10^{2225}$ & $10^{8}$ & $19953$ & $20026$ & $2$\,min$^{*\dagger}$\\
 \bottomrule
 \end{tabular}
 \caption{Parameters for which the block certificate (Theorem~\ref{thm:cert})
@@ -2179,8 +2201,8 @@ $0$ or closes a cycle, and to check that its maximum is below $b^L$. Memoising
 the maximum over each orbit makes this cost roughly linear in the number of
 states actually visited, rather than $b^L$. This removes the memory
 bottleneck of the block arrays. In base $10$ with $L=8$, for every
-$\sigma\le19{,}944$ and every entry below $E=20{,}017$, the highest point reached
-is $20{,}020{,}006$ (at $\sigma=19{,}943$), below $10^8$. In base $2$ with $L=24$,
+$\sigma\le19{,}953$ and every entry below $E=20{,}026$, the highest point reached
+is $40{,}119{,}880$ (at $\sigma=19{,}949$), below $10^8$. In base $2$ with $L=24$,
 for $\sigma\le3000$, it is $2{,}107{,}392<2^{24}$. These give the last two rows of
 Table~\ref{tab:cert}. Figure~\ref{fig:climb} shows the maximum climb as a
 function of $\sigma$. It is not smooth: a slowly rising baseline carries sharp
@@ -2189,14 +2211,15 @@ even thousands, $10^7$ near $10^4$ and $2\cdot10^7$ near $2\cdot10^4$. There the
 step $\sigma+s(x)$ is just below a round number, and carries propagate
 through long blocks of nines: this is the resonance of
 Section~\ref{sec:resonance}, now acting on climbs. The next spike makes $L=8$
-insufficient. At $\sigma=19{,}961$ an orbit reaches about $2\cdot10^8$, so
-extending the range needs $L=9$. The reported range is therefore the largest
-this block size certifies, not an artefact of stopping early.
+insufficient. Every $\sigma\le19{,}960$ still passes, but at $\sigma=19{,}961$ an orbit
+reaches $200{,}040{,}004>10^8$. Since $D=2226$ would require every
+$\sigma\le\sigma_{\max}=9(2226-8)=19{,}962$, extending the range needs $L=9$. The reported range
+$10^{2225}$ is therefore the largest this block size certifies, not an artefact of stopping early.
 
 \paragraph{Verification protocol.} The \emph{proof} consists of exactly two
 finite computations, the last two rows of Table~\ref{tab:cert}. Their inputs
-are $(b,\sigma_{\max},L)=(10,19944,8)$ and $(2,3000,24)$, and their outputs are
-the highest points $20{,}020{,}006<10^8$ and $2{,}107{,}392<2^{24}$. Every other
+are $(b,\sigma_{\max},L)=(10,19953,8)$ and $(2,3000,24)$, and their outputs are
+the highest points $40{,}119{,}880<10^8$ and $2{,}107{,}392<2^{24}$. Every other
 computation in this section is a \emph{cross-check}. These are the block
 method on small parameters, direct orbit enumeration, and the deliberately
 failing case $(2,16,8)$, which make implementation errors unlikely but prove
@@ -2206,8 +2229,10 @@ rest of the package. It follows each entry $x_0<E$ until the orbit becomes
 negative or reaches a state already seen. Because the highest point of a
 forward orbit depends only on its starting state, storing it for every state
 visited (memoisation) is exact. If the program finishes, every orbit has been
-followed completely. It reproduces all $19{,}945$ per-$\sigma$ maxima of
-Figure~\ref{fig:climb} exactly, and reports failure on $(2,16,8)$. The archived
+followed completely. It reproduces all $19{,}954$ per-$\sigma$ maxima exactly, including those of
+Figure~\ref{fig:climb}, and reports failure on $(2,16,8)$. Both proof computations
+were also reproduced by a second, independent implementation in C, which follows each
+orbit with Brent's cycle detection and uses no memoisation. The archived
 release lists SHA-256 hashes of the checker, the certificate outputs and the
 manuscript source.
 
@@ -2215,16 +2240,16 @@ manuscript source.
 \centering
 \includegraphics[width=0.9\textwidth]{figures/climb_profile.pdf}
 \caption{Maximum climb of the low maps $g_\sigma$ from all entries
-$x_0<E=20{,}017$, against $\sigma$ (base $10$, $L=8$). Every value lies below
+$x_0<E=20{,}026$, against $\sigma\le19{,}953$ (base $10$, $L=8$). Every value lies below
 the block size $10^8$, which proves Theorem~\ref{thm:certres} for all
-$n<10^{2224}$. Spikes occur just below multiples of $1000$, where the step is
+$n<10^{2225}$; the highest point is $40{,}119{,}880$, at $\sigma=19{,}949$. Spikes occur just below multiples of $1000$, where the step is
 close to a round number.}\label{fig:climb}
 \end{figure} On the six small parameter sets used below, the climb
 method and the block method give identical verdicts, including the failure at
 $(2,16,8)$.
 
 These ranges exceed exhaustive enumeration ($n\le2\cdot10^6$) by a factor of
-about $10^{2218}$ in base $10$. Two checks guard against errors in the
+about $10^{2219}$ in base $10$. Two checks guard against errors in the
 implementation. First, for small parameters
 ($(b,D,L)=(2,18,9),(4,8,5),(10,5,3),(10,6,4)$) every orbit starting below
 $b^D$ was followed directly, and its high part never exceeded $H_0+1$, as the
@@ -2268,19 +2293,20 @@ sparse. Once $\sigma$ exceeds roughly $b^{L/2}$, almost every $\sigma$ is bad,
 so the lemma speeds up the computation but does not by itself give a proof.
 
 The quantity that governs the problem is $L_{\min}(\sigma)$, the least $L$
-with no $x<\sigma+(b-1)L+1$ exiting at the top. Every $\sigma\le\theta_L$
-satisfies $L_{\min}(\sigma)\le L$, where
+with no $x<\sigma+(b-1)L+1$ exiting at the top. Every $\sigma<\theta_L$
+satisfies $L_{\min}(\sigma)\le L$, where $\theta_L$ is the least $\sigma$ with
+$L_{\min}(\sigma)>L$:
 \[
 \begin{array}{c|cccc|ccccc}
 b & 10&10&10&10 & 2&2&2&2&2\\
 L & 3&4&5&6 & 10&12&14&16&18\\
-\theta_L & 69&179&963&1952 & 54&113&244&495&1010\\
+\theta_L & 69&179&963&1952 & 54&113&244&495&1006\\
 b^L/\theta_L^2 & 0.21&0.31&0.11&0.26 & 0.35&0.32&0.28&0.27&0.26
 \end{array}
 \]
 In both bases the block needed is quadratic in $\sigma$, with
 $b^{L_{\min}}\approx\sigma^2/4$ over the tested range; for $L=8$ in base $10$
-every $\sigma\le19{,}944$ passes, and $10^8/19{,}944^2\approx0.25$. This
+every $\sigma\le19{,}960$ passes and $\sigma=19{,}961$ fails, and $10^8/19{,}961^2\approx0.25$. This
 threshold is set by rare spikes, not by typical climbs. Figure~\ref{fig:climb}
 shows that most climbs are far lower, while the spikes near round values of
 the step reach about $\sigma^2/2$ ($2\cdot10^8$ at $\sigma=19{,}961$). So $\sigma^2/4$
@@ -2298,30 +2324,41 @@ involve a block length; $g_\sigma$ on $[0,b^L)$ agrees with it until the
 orbit leaves the block.
 
 \begin{conjecture}[Quadratic climbs]\label{conj:quad}
-There is an absolute constant $c$ such that for every even $b$, every
-$\sigma\ge0$ and every $X\ge0$, every orbit of $\bar g_\sigma$ that starts at
-some $x_0\le X$ stays below $c\,(\sigma+X+1)^2$.
+Let $b$ be even. There is a constant $c_b$ such that for every
+$\sigma\ge0$ and every $X\ge0$, every orbit of $\bar g_\sigma$ in base $b$ that starts at
+some $x_0\le X$ stays below $c_b\,(\sigma+X+1)^2$.
 \end{conjecture}
 
+The constant must depend on $b$. Take $b=2^m$ and $\sigma=X=x_0=1$. Every odd
+$x<b$ is a single digit, so $s_b(x)=x$ and $\bar g_1(x)=2x+1$, and the orbit
+$1\to3\to7\to\cdots\to b-1\to2b-1$ exceeds any fixed multiple of
+$(\sigma+X+1)^2=9$ once $b$ is large. In base $10$ the orbit
+$1\to3\to7\to15\to22\to17\to26$ ($\sigma=X=1$) shows $c_{10}\ge26/9$. Over all
+$\sigma,x_0\le2000$ the largest ratio of the orbit maximum to $(\sigma+x_0+1)^2$ is
+exactly $26/9$ in base $10$, and $314/196\approx1.60$ in base $2$ (at $\sigma=8$,
+$x_0=5$). Each case $b$ is a separate conjecture, including $b=2$ and $b=10$;
+Theorem~\ref{thm:certres} does not depend on it.
+
 Conjecture~\ref{conj:quad} is a strengthening of Conjecture~\ref{conj:conv},
-not a reduction of it. Since $\bar g_0=f$, the case $\sigma=0$ already says
-that every orbit of $f$ starting at $x_0\le X$ stays below $c(X+1)^2$, a
+not a reduction of it. Since $\bar g_0=f$ in base $10$, the case $\sigma=0$ already says
+that every orbit of $f$ starting at $x_0\le X$ stays below $c_{10}(X+1)^2$, a
 quantitative form of Conjecture~\ref{conj:conv}. What the conjecture adds is
 uniformity in $\sigma$, which is the form the block certificate needs. That
 it implies Conjecture~\ref{conj:conv} can be seen directly, or through
-Theorem~\ref{thm:cert}, as follows. Given $D$,
-choose $L$ minimal with $b^L>c\,(2(b-1)D+1)^2$, so $L=O(\log D)$, and apply
+Theorem~\ref{thm:cert}, as follows. Fix the base $b$. Given $D$,
+choose $L$ minimal with $b^L>c_b\,(2(b-1)D+1)^2$, so $L=O(\log D)$, and apply
 Theorem~\ref{thm:cert}. Its hypothesis concerns $\sigma\le\sigma_{\max}=(b-1)(D-L)$
 and entries $x_0<E=\sigma_{\max}+(b-1)L+1$. With $X=E$ the conjecture bounds
-every such orbit by $c(\sigma_{\max}+E+1)^2\le c(2(b-1)D+1)^2<b^L$, so no orbit
-reaches the top of the block. The data of Theorem~\ref{thm:certres} are
-consistent with $c=1$: for $\sigma\le19{,}944$ and $X=E$ the highest point is
-$20{,}020{,}006<(19{,}944+20{,}017)^2$ in base $10$, and for $\sigma\le3000$ it is
-$2{,}107{,}392<(3000+3025)^2$ in base $2$. For
+every such orbit by $c_b(\sigma_{\max}+E+1)^2\le c_b(2(b-1)D+1)^2<b^L$, so no orbit
+reaches the top of the block. At the parameters of Theorem~\ref{thm:certres} the climbs are far below this
+envelope: for $\sigma\le19{,}953$ and $X=E$ the highest point is
+$40{,}119{,}880<0.03\,(19{,}953+20{,}026+1)^2$ in base $10$, and for $\sigma\le3000$ it is
+$2{,}107{,}392<0.06\,(3000+3025+1)^2$ in base $2$. The binding cases are small
+$\sigma$ and $X$. For
 $10\le\sigma\le3000$ and all entries $x\le\sigma+(b-1)\cdot8$ (base $10$) or
 $x\le\sigma+24$ (base $2$), about $4.7$ million starting points in each base,
 the highest point is below $1.71(\sigma+1)^2$ in base $10$ and
-$1.19(\sigma+1)^2$ in base $2$. The number of separate up-runs in a climb is
+$1.191(\sigma+1)^2$ in base $2$ (the maximum, $144=1.1901\cdot11^2$, occurs at $\sigma=10$, $x_0=3$). The number of separate up-runs in a climb is
 not bounded, however. It reaches $19$ in base $10$ and $61$ in base $2$, with
 up to $33$ and $61$ level changes. So a proof cannot simply count runs: it must
 show that successive runs do not stack. The conjecture concerns only the
@@ -2441,7 +2478,7 @@ and $9$ once, both totalling $135$.
 \clearpage
 \section{Open problems}
 \begin{enumerate}
-\item Prove Conjecture~\ref{conj:conv}. It is proved below $10^{2224}$
+\item Prove Conjecture~\ref{conj:conv}. It is proved below $10^{2225}$
   (Theorem~\ref{thm:certres}); by Theorem~\ref{thm:cert} the general case would
   follow from the absence of upward crossings for the finite maps $g_\sigma$
   with blocks of size $b^{O(\log\sigma)}$. By Theorem~\ref{thm:shortruns} it
@@ -2500,12 +2537,12 @@ Theorems~\ref{thm:self}, \ref{thm:level}, \ref{thm:reverse}
 and~\ref{thm:balance}; the block and climb certificates of
 Theorem~\ref{thm:certres}, with their outputs; the exact carry-variance and
 oscillation-law computations (Section~\ref{sec:osclaw}); the basin census
-(Table~\ref{tab:cycles}); a test suite of $59$ tests; a single script that
+(Table~\ref{tab:cycles}); the computation of the thresholds $\theta_L$; the independent checks made during review, including a second climb checker written in C (\texttt{review\_checks/}); a test suite of $59$ tests; a single script that
 regenerates every table and figure; and SHA-256 hashes of the released
 sources and certificate outputs. All computations were run on an Apple M1
 laptop with 8\,GB of memory, using Python~3.11.9, NumPy~1.26.4 and
 Matplotlib~3.10.6. The certificate for $2^{3024}$ takes under a minute, and the one for
-$10^{2224}$ about two minutes on $8$ cores; the slowest step of the full reproduction is the
+$10^{2225}$ about two minutes on $8$ cores; the slowest step of the full reproduction is the
 oscillation table (Table~\ref{tab:osc}), which evaluates the main term up to
 $D\approx6\cdot10^7$. Throughout the paper we distinguish \emph{theorems}
 (proved), \emph{computational statements} (exact computations over a stated

@@ -1,0 +1,1 @@
+RANGE b=2 sigma[0,3000] x0[0,3025): max=2107392 at sigma=2035 x0=2047
