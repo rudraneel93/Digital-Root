@@ -1,0 +1,1 @@
+RATIO b=10 sigma[10,3000] x<=sigma+72: max ratio 1.702479 (climb 206 at sigma=10 x0=55)

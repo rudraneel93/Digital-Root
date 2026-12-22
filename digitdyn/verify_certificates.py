@@ -20,9 +20,9 @@ storing it (memoisation) is exact. If the program finishes, every listed
 orbit has been followed completely.
 
 Usage:
-    python3 verify_certificates.py 10 19944 8      # all n < 10^2224 (~2 min on 8 cores)
+    python3 verify_certificates.py 10 19953 8      # all n < 10^2225 (~2 min on 8 cores)
     python3 verify_certificates.py 2 3000 24       # all n < 2^3024
-    python3 verify_certificates.py 10 19944 8 --compare digitdyn/data/climb_profile_b10_S19944_L8.json
+    python3 verify_certificates.py 10 19953 8 --compare digitdyn/data/climb_profile_b10_S19953_L8.json
 """
 import json
 import sys

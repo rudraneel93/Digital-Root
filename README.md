@@ -50,7 +50,7 @@ exact computations over a stated range, and conjectures.
 
 **Proved by computer**
 
-- Every orbit starting below **10^2224** (base 10), and below **2^3024** in
+- Every orbit starting below **10^2225** (base 10), and below **2^3024** in
   base 2, is eventually periodic. The proof uses the block and climb
   certificates, which are checked by two independent methods.
 
@@ -79,8 +79,8 @@ From the repository root:
 ```bash
 pip install numpy matplotlib pytest
 python3 -m pytest digitdyn/tests                 # 59 tests, about 15 s
-python3 -m digitdyn.climbcert_par 10 19944 8 8   # certificate: all n < 10^2224 (~2 min, 8 cores)
-python3 digitdyn/verify_certificates.py 10 19944 8   # standalone check of the same proof
+python3 -m digitdyn.climbcert_par 10 19953 8 8   # certificate: all n < 10^2225 (~2 min, 8 cores)
+python3 digitdyn/verify_certificates.py 10 19953 8   # standalone check of the same proof
 python3 -m digitdyn.climbcert 2 3000 24          # certificate: all n < 2^3024
 python3 -m digitdyn.reproduce                    # regenerate every table and figure
 ```
@@ -103,7 +103,7 @@ them in its introduction ("Earlier versions"):
   It is true that every term after the first even term is a multiple of 9.
 - **Convergence.** That every orbit converges to a cycle or 0 is a conjecture
   in the June write-up but a "theorem" in the old README. It is **not
-  proved**: it is the open conjecture above, verified below 10^2224.
+  proved**: it is the open conjecture above, verified below 10^2225.
 - **Cycle counts.** The September write-up reports 9,001 distinct cycles
   reached from the multiples of 9 up to 200,000, and suggests linear growth.
   Exact enumeration gives **4,149**, and the number of 2-cycles grows like

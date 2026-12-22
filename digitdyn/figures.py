@@ -397,15 +397,15 @@ if __name__ == "__main__":
 
 def fig_climb_profile():
     """Maximum climb of the low maps g_sigma from entries x0 < E, against sigma
-    (base 10, L = 8, sigma <= 19944): the certificate for all n < 10^2224."""
-    d = json.load(open("digitdyn/data/climb_profile_b10_S19944_L8.json"))
+    (base 10, L = 8, sigma <= 19953): the certificate for all n < 10^2225."""
+    d = json.load(open("digitdyn/data/climb_profile_b10_S19953_L8.json"))
     h = np.array(d["heights"], dtype=float)
     s = np.arange(len(h))
     fig, ax = plt.subplots(figsize=(6.2, 2.8))
     ax.plot(s, h, "-", color=BLUE, lw=0.6, label="max climb from entries $x_0<E$")
     ax.axhline(1e8, color=ORANGE, lw=1.2, ls=(0, (4, 3)), label="block size $10^8$ ($L=8$)")
     ax.set_yscale("log")
-    for x, lab in ((2000, "$2000$"), (10000, "$10^4$"), (19944, "$2\\cdot10^4$")):
+    for x, lab in ((2000, "$2000$"), (10000, "$10^4$"), (19953, "$2\\cdot10^4$")):
         ax.annotate(lab, xy=(x, h[max(0, x - 120):x + 1].max()), xytext=(x, 3.5e8),
                     ha="center", fontsize=7, color=INK2,
                     arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6, ls=(0, (2, 2))))
